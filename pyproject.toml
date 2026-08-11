@@ -1,7 +1,9 @@
 [project]
 name = "document-ingestion-rag"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI/ML intern task for PalmMind"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "fastapi[standard]>=0.141.1",
+]
