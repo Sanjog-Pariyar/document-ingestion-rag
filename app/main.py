@@ -1,8 +1,15 @@
 from fastapi import FastAPI
 
-app = FastAPI()
+from app.api.v1.documents import router as documents_router
+
+app = FastAPI(
+    title="Document Ingestion & Conversational RAG API"
+)
 
 
-@app.get("/")
-def read_root():
-    return {"Hello": "World"}
+app.include_router(documents_router, prefix="/api/v1")
+
+
+@app.get("/health")
+async def health_check() -> dict[str, str]:
+    return {"status": "ok"}
