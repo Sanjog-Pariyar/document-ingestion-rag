@@ -2,3 +2,4 @@
 2. implemented file upload api
 3. Implementing ingestion service to parse and extract files and apply chuking stategies
 4. Implementing embeddings, qdrant and store metadata in mongodb
+5. implementing redis for chat memory

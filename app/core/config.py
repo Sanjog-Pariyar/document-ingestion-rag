@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     
     mongodb_url: str = "mongodb://localhost:27017"
     mongodb_db: str = "document_ingestion"
+    
+    redis_url: str = "redis://localhost:6379/0"
+    chat_history_ttl_seconds: int = 86_400
+    chat_history_max_turns: int = 10
 
 
 @lru_cache
