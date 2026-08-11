@@ -1,10 +1,16 @@
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, File, UploadFile, status
+from fastapi import APIRouter, File, UploadFile, status, Depends, HTTPException, Form
 
+from app.api.v1.deps import get_ingestion_service
 from app.core.config import get_settings
-from app.schemas.document import DocumentUploadResponse
+from app.schemas.document import (
+    ChunkStrategy,
+    DocumentUploadResponse,
+)
+from app.services.ingestion.service import IngestionService
+
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 
@@ -16,7 +22,9 @@ ALLOWED_EXTENSIONS: frozenset[str] = frozenset({".pdf", ".txt"})
     status_code=status.HTTP_201_CREATED,
 )
 async def upload_document(
-    file: Annotated[UploadFile, File(...)]
+    file: Annotated[UploadFile, File(...)],
+    service: Annotated[IngestionService, Depends(get_ingestion_service)],
+    strategy: Annotated[ChunkStrategy, Form()] = ChunkStrategy.FIXED,
 ) -> DocumentUploadResponse:
     if file.filename is None:
         raise HTTPException(
@@ -41,4 +49,4 @@ async def upload_document(
             ),
         )
 
-    return DocumentUploadResponse()
+    return await service.ingest(file.filename, content, strategy)
