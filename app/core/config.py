@@ -15,6 +15,20 @@ class Settings(BaseSettings):
     vector_search_top_k: int = 5
     embedding_batch_size: int = 64
     max_upload_size_mb: int = 10
+    
+    
+    qdrant_url: str = "http://localhost"
+    qdrant_port: int = 6333
+    qdrant_api_key: str | None = None
+    qdrant_collection: str = "documents"
+    embedding_dim: int = 1536
+    
+    openai_api_key: str = ""
+    openai_embedding_model: str = "text-embedding-3-small"
+    openai_chat_model: str = "gpt-4o-mini"
+    
+    mongodb_url: str = "mongodb://localhost:27017"
+    mongodb_db: str = "document_ingestion"
 
 
 @lru_cache
