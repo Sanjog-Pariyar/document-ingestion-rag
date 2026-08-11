@@ -3,4 +3,5 @@
 3. Implementing ingestion service to parse and extract files and apply chuking stategies
 4. Implementing embeddings, qdrant and store metadata in mongodb
 5. implementing redis for chat memory
-6. Implementing RAG for chat and bookings
+6. Implementing RAG for chat and booking interview
+7. Update on booking interviews
